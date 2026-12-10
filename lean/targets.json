@@ -24,6 +24,30 @@
           "value": "该恒等式把多重集的常值分块计数与按极大游程的和筛选部件排列所得的分拆计数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the unique empty partition qualifies by the empty block decomposition and empty ordering, consistent with the first OEIS value one. A positive singleton partition demonstrates the basic nonempty case.",
+        "correspondence": {
+          "conclusion": "For every natural n the cardinalities of the two filtered universes of Nat.Partition n are equal. This is the stated A382427 count conjecture in its original direction.",
+          "correspondence": "Each English excerpt is a literal substring of the frozen README and each Lean fragment is a literal substring of the frozen Target.lean. The decoded Chinese translation preserves every mathematical condition and the zero case.",
+          "definitions": "The finite set of positive value-size pairs represents constant blocks with distinct products and exactly the given multiset of parts. Equality splitting of an ordering yields maximal constant runs, and Nodup expresses distinct run sums.",
+          "hypotheses": "The only index requirement is a nonnegative integer n. The partition type supplies finite positive parts of total weight n, with the existential witnesses described in both language versions.",
+          "reviewer": "site-review-fENwC2iXvynXDGXzxxJzqu7wpAus8NBVi-obaJmPhr0",
+          "scope": "The approved target addresses the count identity of A382427. The archive records the corresponding pointwise conjecture in A381717 as a related formulation and provides its fixed Lean declaration, with direct verification of that entry pending.",
+          "source_statement": "The archived A382427 sequence name at line 131 defines the constant-block count and the COMMENTS at line 200 conjecture equality with the count of partitions admitting an ordering with distinct run sums. OFFSET at line 184 starts with zero."
+        },
+        "dependencies": "The target uses Mathlib partition, list splitting and finite multiset sum infrastructure. The three local definitions match the bodies at the fixed upstream revision 5c944556f920f3b2806b458e82866ad0544e7b5b. The reference solution applies the pinned count theorem directly and awaits CI.",
+        "domains": "The index ranges over all natural numbers, and both filters range over the finite set of positive-part integer partitions of that index. Blocks and orderings remain finite by their respective types.",
+        "evidence": {
+          "audit_sha256": "c5b7bd7ff4fe33633af8e74e62abd49e162616b1801cffd4dbdc8484af8034ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1052ec2f5d6ee96415003479993c186d94b94a6a8d6e7cf81d26553d05d2393"
+        },
+        "nonvacuity": "The finite universe exists for each natural index, and at least one qualifying partition is available for each index. Cardinality equality compares actual sets of partitions meeting the two conditions.",
+        "preparer": "site-publication-d6c74d2329d0e04e13380afe3fa28ce7f99088fa",
+        "reviewer": "site-review-fENwC2iXvynXDGXzxxJzqu7wpAus8NBVi-obaJmPhr0",
+        "source_sha256": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e",
+        "target_digest": "8b9eac44f5c0b8219bf69bee52f03f430fa7e719b174648cc8939f26b4fcb025"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "d6c74d2329d0e04e13380afe3fa28ce7f99088fa",
         "sha256": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b9eac44f5c0b8219bf69bee52f03f430fa7e719b174648cc8939f26b4fcb025"
     }
   }
