@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural numbers include zero, and the empty multiset is the unique partition with total zero.",
+      "clause": "partition-domain",
+      "conclusion": "Both sides count qualifying partitions of the same fixed n, with the same universe of partitions on both sides.",
+      "definitions": "Nat.Partition n represents a partition by a multiset p.parts of positive natural numbers of total weight n.",
+      "dependencies": "Mathlib.Combinatorics.Enumerative.Partition.Basic supplies the indexed partition type and its finite instance.",
+      "hypotheses": "The partition type enforces positivity of parts and the required total, exactly as in the manuscript assumptions.",
+      "nonvacuity": "For positive n the single part n is a partition, and for n equal to zero the empty partition exists.",
+      "quantifiers": "The target universally binds n : ℕ, and each finite filter ranges over every p : Nat.Partition n.",
+      "scope_and_credit": "A382427 names integer partitions of n at source line 131 and starts its index at zero at line 184. The manuscript spells out this standard domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty partition the empty finite set yields the empty multiset and all pairwise constraints hold.",
+      "clause": "constant-block-count",
+      "conclusion": "The left filter includes a partition precisely when at least one such block decomposition exists. Its card counts each included partition once.",
+      "definitions": "A pair b encodes b.2 copies of the common value b.1. Its sum is b.1 * b.2. Set.InjOn requires distinct sums across different blocks.",
+      "dependencies": "The definition uses Finset, Set.InjOn, Multiset.replicate and the finite multiset sum. Its body agrees with the pinned upstream lines 22–25.",
+      "hypotheses": "Both components of each pair are positive. The sum of the replicated multisets must equal p.parts, preserving every multiplicity.",
+      "nonvacuity": "For a one-part partition of positive weight n, the singleton pair (n, 1) is a permitted block decomposition.",
+      "quantifiers": "For each partition, HasConstantBlocks existentially chooses a finite set s of positive value and size pairs.",
+      "scope_and_credit": "The source sequence name at line 131 and its worked partition example at line 248 give this constant-block condition. Identical repeated pairs would have equal sums, so the finite-set representation preserves the admissible decompositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has no runs and hence an empty list of run sums. One constant nonempty list has one maximal run.",
+      "clause": "maximal-run-definition",
+      "conclusion": "Each run contributes one integer sum and separate runs remain separate list elements for the later Nodup check.",
+      "definitions": "List.splitBy (· == ·) splits at adjacent unequal entries, forming maximal consecutive groups of equal values. Mapping List.sum returns their sums.",
+      "dependencies": "Mathlib.Data.List.SplitBy provides the adjacent-relation splitting operation, and List.sum computes the sum of each group. The body matches upstream lines 28–29.",
+      "hypotheses": "Equality of adjacent natural numbers determines the split. All list entries are positive when its multiset equals a partition.",
+      "nonvacuity": "A list of entries [1, 1, 2] has consecutive runs [1, 1] and [2], illustrating why distinctness must be tested on sums.",
+      "quantifiers": "runSums acts on the entire chosen list of parts for every ordering in the run-count predicate.",
+      "scope_and_credit": "A382427 uses the term run-sums in its COMMENTS. The supplied archive at line 19 locates the maximal consecutive constant subsequence convention in A382876, whose original entry is unavailable in the supplied files.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero, choose the empty list. Its multiset and list of run sums are empty, satisfying the equality and Nodup.",
+      "clause": "distinct-run-count",
+      "conclusion": "The right-hand filter contains exactly the partitions admitting at least one ordering satisfying the distinct-run-sum predicate.",
+      "definitions": "The multiset coercion of l equals p.parts, encoding a permutation with exactly the prescribed part multiplicities. Nodup requires all computed run sums to differ pairwise.",
+      "dependencies": "The definition uses List-to-Multiset coercion, the local runSums definition and List.Nodup. The corresponding pinned upstream body occurs at lines 32–33.",
+      "hypotheses": "Membership in Nat.Partition n gives the part domain, and the multiset equality prevents adding or dropping parts from the proposed ordering.",
+      "nonvacuity": "For a partition with a single positive part n, its singleton list has one run sum n and that list is Nodup.",
+      "quantifiers": "HasDistinctRunSums existentially chooses a list l for each partition in the right-hand finite filter.",
+      "scope_and_credit": "This is the second count in the Wiseman conjecture as written in the A382427 COMMENTS at line 200, including the existential choice of a permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty pair set satisfies InjOn vacuously and has empty multiset sum. The empty ordering has no run sums and satisfies Nodup.",
+      "clause": "empty-partition",
+      "conclusion": "Both filters contain the unique partition of zero, giving the count one on each side at this index.",
+      "definitions": "For the unique empty partition, the left witness is an empty Finset of blocks and the right witness is an empty List of parts.",
+      "dependencies": "Nat.Partition 0 and the empty Finset and List cases of the two definitions supply this boundary case without adding assumptions.",
+      "hypotheses": "An empty multiset is a valid partition of zero. Positivity applies to existing parts and blocks, all of which are absent here.",
+      "nonvacuity": "The empty partition supplies an actual member to both filtered finite universes, yielding the first displayed OEIS value 1.",
+      "quantifiers": "The universal binder over ℕ in wishpool_target_prop includes the instance n = 0 on both sides.",
+      "scope_and_credit": "The OEIS OFFSET at source line 184 is 0,3, and its DATA at line 148 begins with 1. The explicit zero explanation in the manuscript preserves that index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All indices starting at zero are included, and the empty partition contributes one to both counts at n = 0.",
+      "clause": "count-identity",
+      "conclusion": "The target states equality of the left and right cardinalities, exactly the count identity expressed by the source comment and a(n)=b(n) in the manuscript.",
+      "definitions": "The two terms are finite cardinalities of predicates on Nat.Partition n. They count partitions by block or run existence, with no factor counting witnesses.",
+      "dependencies": "The pinned theorem card_constantBlocks_eq_distinctRunSums at lines 373–380 has these same two filters after unfolding the copied predicate definitions.",
+      "hypotheses": "The proposition has no external conditions beyond n being a natural number and the indexed partition type implementing the stated notion of a partition.",
+      "nonvacuity": "Every n has a qualifying partition, using a singleton positive part when n is positive and the empty partition at zero. The target asserts exact cardinality equality over the full finite universes.",
+      "quantifiers": "The outer forall covers every natural number n. Each inner existential witness is evaluated independently for each partition in its respective filter.",
+      "scope_and_credit": "Gus Wiseman is credited for the conjecture in A382427, with author date March 26, 2025. TrureTuring has a registered complete formal solution at the pinned revision. A381717 is a separately worded pointwise formulation recorded by the archive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1052ec2f5d6ee96415003479993c186d94b94a6a8d6e7cf81d26553d05d2393",
+  "repository": "lean4human/L4H-20261210-161309-5D86-oeis-a382427-constant-blocks-distinct-run-sums",
+  "reviewer_operation": "site-review-fENwC2iXvynXDGXzxxJzqu7wpAus8NBVi-obaJmPhr0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A382427 contains one conjecture in its COMMENTS at line 200, read together with the sequence name at line 131, the example at line 248, the OFFSET at line 184 and the first DATA value at line 148. The frozen README restates both counted classes, the existence of the block decomposition and ordering, maximality of runs, the positive-part multiset definition, the universal nonnegative index, the empty partition and the equality of counts. All six anchored clauses collectively cover these requirements, and the Chinese translation expresses the same mathematical conditions. The local archive records the related A381717 pointwise form and A382876 run convention. The direct original comments of those related entries are unavailable and their coordinates are preserved for follow-up.",
+  "source_digest": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e",
+  "target_id": "proposition"
+}

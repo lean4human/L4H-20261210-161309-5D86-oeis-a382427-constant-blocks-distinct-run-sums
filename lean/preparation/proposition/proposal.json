@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An integer partition of $n$ is a finite multiset of positive integers whose sum is $n$.",
+      "id": "partition-domain",
+      "lean_fragment": "∀ n : ℕ,\n    (Finset.univ.filter (fun p : Nat.Partition n => A382427.HasConstantBlocks p.parts)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $a(n)$ count the integer partitions of $n$ whose parts can be grouped into nonempty blocks of equal parts with pairwise distinct block sums.",
+      "id": "constant-block-count",
+      "lean_fragment": "def A382427.HasConstantBlocks (m : Multiset ℕ) : Prop :=\n  ∃ s : Finset (ℕ × ℕ), (∀ b ∈ s, 0 < b.1 ∧ 0 < b.2) ∧\n    Set.InjOn (fun b : ℕ × ℕ => b.1 * b.2) s ∧\n    ∑ b ∈ s, Multiset.replicate b.2 b.1 = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A run is a maximal consecutive segment of equal entries.",
+      "id": "maximal-run-definition",
+      "lean_fragment": "def A382427.runSums (l : List ℕ) : List ℕ :=\n  (l.splitBy (· == ·)).map List.sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b(n)$ count the integer partitions of $n$ for which some ordering of the parts has pairwise distinct run sums.",
+      "id": "distinct-run-count",
+      "lean_fragment": "def A382427.HasDistinctRunSums (m : Multiset ℕ) : Prop :=\n  ∃ l : List ℕ, (l : Multiset ℕ) = m ∧ (A382427.runSums l).Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$, the empty partition qualifies for both counts via the empty block decomposition and the empty ordering.",
+      "id": "empty-partition",
+      "lean_fragment": "∀ n : ℕ,\n    (Finset.univ.filter (fun p : Nat.Partition n => A382427.HasConstantBlocks p.parts)).card =\n      (Finset.univ.filter (fun p : Nat.Partition n => A382427.HasDistinctRunSums p.parts)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gus Wiseman conjectures that $a(n)=b(n)$ for every $n\\ge 0$.",
+      "id": "count-identity",
+      "lean_fragment": "∀ n : ℕ,\n    (Finset.univ.filter (fun p : Nat.Partition n => A382427.HasConstantBlocks p.parts)).card =\n      (Finset.univ.filter (fun p : Nat.Partition n => A382427.HasDistinctRunSums p.parts)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6c74d2329d0e04e13380afe3fa28ce7f99088fa",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the source conjecture by filtering the finite type of partitions of each natural number and equating the two cardinalities. The definitions capture exactly the block decomposition and ordering conditions, including the partition of zero.",
+      "credit": "Gus Wiseman is the author of A382427, with the source author date March 26, 2025. TrureTuring has the fixed complete Lean theorem card_constantBlocks_eq_distinctRunSums, built on the pointwise equivalence of the two partition predicates.",
+      "motivation": "OEIS A382427 counts partitions whose parts admit constant blocks with distinct sums. Its comment asks whether the same sequence arises by arranging the parts into maximal constant runs with distinct sums.",
+      "statement": "For each nonnegative integer $n$, let $a(n)$ count the integer partitions of $n$ whose parts can be grouped into nonempty blocks of equal parts with pairwise distinct block sums. Let $b(n)$ count the integer partitions of $n$ for which some ordering of the parts has pairwise distinct run sums. A run is a maximal consecutive segment of equal entries. Gus Wiseman conjectures that $a(n)=b(n)$ for every $n\\ge 0$.",
+      "title": "Wiseman’s OEIS A382427 conjecture on constant blocks and run sums"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然数的有限整数分拆类型表示两种计数，以存在常值分块和存在满足条件的排列作为筛选条件，断言筛选后基数相同，包含零的空分拆情形。",
+      "credit": "猜想归属 OEIS A382427 的作者 Gus Wiseman，作者栏日期为 2025 年 3 月 26 日。TrureTuring 已登记完整 Lean 定理 card_constantBlocks_eq_distinctRunSums，借助两个分拆谓词的逐项等价得到计数恒等式。",
+      "motivation": "OEIS A382427 计数那些部件可以分成块内相同且块和两两不同的整数分拆。评论栏猜想，存在一种排列使极大常值游程的和两两不同的整数分拆数与之相等。",
+      "statement": "对每个非负整数 $n$，记 $a(n)$ 为满足下述条件的 $n$ 的整数分拆数：这些分拆的部件可以划分成若干非空块，每块内的部件都相同，且各块的部件和两两不同。记 $b(n)$ 为存在一种部件排列、使各游程的部件和两两不同的 $n$ 的整数分拆数。游程指由相同部件组成的极大连续段。Gus Wiseman 猜想，对每个 $n\\ge 0$ 都有 $a(n)=b(n)$。",
+      "title": "OEIS A382427 关于常值块与游程和的分拆计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161309-5D86-oeis-a382427-constant-blocks-distinct-run-sums",
+  "review_scope": {
+    "boundary_cases": "At zero the unique empty partition qualifies by the empty block decomposition and empty ordering, consistent with the first OEIS value one. A positive singleton partition demonstrates the basic nonempty case.",
+    "correspondence": {
+      "conclusion": "For every natural n the cardinalities of the two filtered universes of Nat.Partition n are equal. This is the stated A382427 count conjecture in its original direction.",
+      "correspondence": "Each English excerpt is a literal substring of the frozen README and each Lean fragment is a literal substring of the frozen Target.lean. The decoded Chinese translation preserves every mathematical condition and the zero case.",
+      "definitions": "The finite set of positive value-size pairs represents constant blocks with distinct products and exactly the given multiset of parts. Equality splitting of an ordering yields maximal constant runs, and Nodup expresses distinct run sums.",
+      "hypotheses": "The only index requirement is a nonnegative integer n. The partition type supplies finite positive parts of total weight n, with the existential witnesses described in both language versions.",
+      "reviewer": "site-review-fENwC2iXvynXDGXzxxJzqu7wpAus8NBVi-obaJmPhr0",
+      "scope": "The approved target addresses the count identity of A382427. The archive records the corresponding pointwise conjecture in A381717 as a related formulation and provides its fixed Lean declaration, with direct verification of that entry pending.",
+      "source_statement": "The archived A382427 sequence name at line 131 defines the constant-block count and the COMMENTS at line 200 conjecture equality with the count of partitions admitting an ordering with distinct run sums. OFFSET at line 184 starts with zero."
+    },
+    "dependencies": "The target uses Mathlib partition, list splitting and finite multiset sum infrastructure. The three local definitions match the bodies at the fixed upstream revision 5c944556f920f3b2806b458e82866ad0544e7b5b. The reference solution applies the pinned count theorem directly and awaits CI.",
+    "domains": "The index ranges over all natural numbers, and both filters range over the finite set of positive-part integer partitions of that index. Blocks and orderings remain finite by their respective types.",
+    "nonvacuity": "The finite universe exists for each natural index, and at least one qualifying partition is available for each index. Cardinality equality compares actual sets of partitions meeting the two conditions.",
+    "preparer": "site-publication-d6c74d2329d0e04e13380afe3fa28ce7f99088fa",
+    "reviewer": "site-review-fENwC2iXvynXDGXzxxJzqu7wpAus8NBVi-obaJmPhr0",
+    "source_sha256": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e",
+    "target_digest": "8b9eac44f5c0b8219bf69bee52f03f430fa7e719b174648cc8939f26b4fcb025"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A382427, COMMENTS, “Conjecture: Also the number of integer partitions of n having a permutation with all distinct run-sums.” The sequence name defines the constant-block count, and OFFSET starts at 0.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman proposed the count identity in OEIS A382427. Trureturing proves the identity for all nonnegative integers in card_constantBlocks_eq_distinctRunSums, using the pointwise equivalence in constantBlocks_iff_distinctRunSums.",
+    "revision": "d6c74d2329d0e04e13380afe3fa28ce7f99088fa",
+    "sha256": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e"
+  },
+  "source_digest": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e",
+  "sources": {
+    "README.md": {
+      "sha256": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Data.List.SplitBy\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen scoped BigOperators\n\n/-- A block is given by its positive part value and positive size. -/\ndef A382427.HasConstantBlocks (m : Multiset ℕ) : Prop :=\n  ∃ s : Finset (ℕ × ℕ), (∀ b ∈ s, 0 < b.1 ∧ 0 < b.2) ∧\n    Set.InjOn (fun b : ℕ × ℕ => b.1 * b.2) s ∧\n    ∑ b ∈ s, Multiset.replicate b.2 b.1 = m\n\n/-- The sums of the maximal runs of equal entries in the list. -/\ndef A382427.runSums (l : List ℕ) : List ℕ :=\n  (l.splitBy (· == ·)).map List.sum\n\n/-- Some ordering of the parts has pairwise distinct run sums. -/\ndef A382427.HasDistinctRunSums (m : Multiset ℕ) : Prop :=\n  ∃ l : List ℕ, (l : Multiset ℕ) = m ∧ (A382427.runSums l).Nodup\n\nopen Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (Finset.univ.filter (fun p : Nat.Partition n => A382427.HasConstantBlocks p.parts)).card =\n      (Finset.univ.filter (fun p : Nat.Partition n => A382427.HasDistinctRunSums p.parts)).card\n",
+    "state": "preparing",
+    "target_digest": "8b9eac44f5c0b8219bf69bee52f03f430fa7e719b174648cc8939f26b4fcb025"
+  },
+  "target_id": "proposition"
+}
