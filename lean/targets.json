@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161309-5D86-oeis-a382427-constant-blocks-distinct-run-sums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $a(n)$ count the integer partitions of $n$ whose parts can be grouped into nonempty blocks of equal parts with pairwise distinct block sums. Let $b(n)$ count the integer partitions of $n$ for which some ordering of the parts has pairwise distinct run sums. A run is a maximal consecutive segment of equal entries. Gus Wiseman conjectures that $a(n)=b(n)$ for every $n\\ge 0$.",
+          "title": "Wiseman’s OEIS A382427 conjecture on constant blocks and run sums",
+          "value": "The identity relates grouping the parts of a multiset to ordering those same parts so that its maximal runs have distinct sums."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，记 $a(n)$ 为满足下述条件的 $n$ 的整数分拆数：这些分拆的部件可以划分成若干非空块，每块内的部件都相同，且各块的部件和两两不同。记 $b(n)$ 为存在一种部件排列、使各游程的部件和两两不同的 $n$ 的整数分拆数。游程指由相同部件组成的极大连续段。Gus Wiseman 猜想，对每个 $n\\ge 0$ 都有 $a(n)=b(n)$。",
+          "title": "OEIS A382427 关于常值块与游程和的分拆计数猜想",
+          "value": "该恒等式把多重集的常值分块计数与按极大游程的和筛选部件排列所得的分拆计数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A382427, COMMENTS, “Conjecture: Also the number of integer partitions of n having a permutation with all distinct run-sums.” The sequence name defines the constant-block count, and OFFSET starts at 0.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman proposed the count identity in OEIS A382427. Trureturing proves the identity for all nonnegative integers in card_constantBlocks_eq_distinctRunSums, using the pointwise equivalence in constantBlocks_iff_distinctRunSums.",
+        "revision": "d6c74d2329d0e04e13380afe3fa28ce7f99088fa",
+        "sha256": "d476c66bba84a5c28b86c8b9b0ed533380e4e117fc254e29998107f829468d1e"
+      },
+      "state": "preparing",
+      "target_digest": "8b9eac44f5c0b8219bf69bee52f03f430fa7e719b174648cc8939f26b4fcb025"
+    }
+  }
 }
